@@ -1,0 +1,23 @@
+# Hermes config.yaml — Telegram section example
+# Copy these into your ~/.hermes/config.yaml
+
+gateway:
+  platforms:
+    telegram:
+      streaming: true              # Stream responses word-by-word
+      reactions: false             # React to messages with emoji
+      allowed_chats: ''            # Restrict to specific chat IDs (comma-separated)
+      extra:
+        rich_messages: true        # Markdown formatting in messages
+        rich_drafts: false         # Rich formatting in draft messages
+
+# Voice transcription (STT) — for voice messages
+stt:
+  enabled: true
+  provider: local                  # local (free) | groq | openai | mistral
+  local:
+    model: base                    # tiny | base | small | medium | large-v3
+
+# Text-to-speech (TTS) — for voice replies
+tts:
+  provider: edge                   # edge (free) | openai | elevenlabs | minimax
